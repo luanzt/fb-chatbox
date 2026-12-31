@@ -1,0 +1,16 @@
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>ChatBox</title>
+        <item>
+            <title>0.1.0</title>
+            <pubDate>Thu, 31 Dec 2026 13:03:27 +0700</pubDate>
+            <link>https://github.com/luanzt/fb-chatbox/releases/tag/v0.1.0</link>
+            <sparkle:version>0.1.0</sparkle:version>
+            <sparkle:shortVersionString>0.1.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://github.com/luanzt/fb-chatbox/releases/download/v0.1.0/ChatBox-0.1.0.dmg" length="1491086" type="application/octet-stream" sparkle:edSignature="/WbFWKAKgcAvUYikN7pIigd7dx5+wtrDr1CknjoGICUf73ow9Iu3jG9odKzO0NnR+eCjucTv9+PtcWJGdyc0DQ=="/>
+        </item>
+    </channel>
+</rss>
