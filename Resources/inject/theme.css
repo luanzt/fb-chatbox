@@ -140,37 +140,17 @@ html[data-fbchat-chats] [role="navigation"] [role="row"] a[aria-current="page"]:
   background: rgba(240, 178, 122, 0.2) !important;
 }
 
-/* Scroll bars like VS Code's: a square thumb, no track, shown only while the
-   pointer is over the pane that scrolls (the scroller is an ancestor of what
-   is hovered). The standard scrollbar-width/-color, which Facebook sets and
-   which win over ::-webkit-scrollbar in WebKit, are reset first. */
+/* No scroll bars in the chats: panes still scroll with the trackpad and the
+   wheel. scrollbar-width, which Facebook sets, wins over ::-webkit-scrollbar
+   in WebKit, so both are set. */
 html[data-fbchat-chats],
 html[data-fbchat-chats] * {
-  scrollbar-width: auto !important;
-  scrollbar-color: auto !important;
+  scrollbar-width: none !important;
 }
 html[data-fbchat-chats] ::-webkit-scrollbar {
-  width: 10px !important;
-  height: 10px !important;
-  background: transparent !important;
-}
-html[data-fbchat-chats] ::-webkit-scrollbar-track,
-html[data-fbchat-chats] ::-webkit-scrollbar-corner {
-  background: transparent !important;
-}
-html[data-fbchat-chats] ::-webkit-scrollbar-thumb {
-  background: transparent !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-}
-html[data-fbchat-chats] :hover::-webkit-scrollbar-thumb {
-  background: rgba(121, 121, 121, 0.4) !important;
-}
-html[data-fbchat-chats] ::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 100, 100, 0.7) !important;
-}
-html[data-fbchat-chats] ::-webkit-scrollbar-thumb:active {
-  background: rgba(191, 191, 191, 0.4) !important;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
 }
 html[data-fbchat-chats] ::selection {
   background: rgba(240, 178, 122, 0.3);
