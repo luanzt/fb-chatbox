@@ -305,6 +305,46 @@
     for (const el of next) if (!el.hasAttribute(WALLPAPER)) el.setAttribute(WALLPAPER, '');
     wallpapers = next;
   }, 400);
+  // Your bubbles: pencilYellow to amber, left to right. Messenger colors them
+  // through atomic classes (`.x… { background-color:
+  // var(--chat-outgoing-message-bubble-background-color) }`) whose names
+  // change between builds, so they are read from Facebook's own stylesheets,
+  // which it keeps extending as it renders (Chatpane, MIT).
+  const BUBBLE_COLOR = /^var\(--chat-outgoing-message-bubble-background-color[,)]/;
+  const bubbleClasses = new Set();
+  const rulesRead = new WeakMap();
+  const bubbleStyle = document.createElement('style');
+  const collectBubbles = (rules) => {
+    for (const rule of rules) {
+      if (rule.cssRules && !rule.selectorText) {
+        collectBubbles(rule.cssRules);
+        continue;
+      }
+      if (!/^\.[\w-]+$/.test(rule.selectorText ?? '')) continue;
+      const color = rule.style?.getPropertyValue('background-color').replace(/\s/g, '') ?? '';
+      if (BUBBLE_COLOR.test(color)) bubbleClasses.add(rule.selectorText);
+    }
+  };
+  setInterval(() => {
+    if (document.hidden || !onChatsPage()) return;
+    const known = bubbleClasses.size;
+    for (const sheet of document.styleSheets) {
+      let rules;
+      try {
+        rules = sheet.cssRules;
+      } catch {
+        continue; // cross-origin
+      }
+      if (rulesRead.get(sheet) === rules.length) continue;
+      rulesRead.set(sheet, rules.length);
+      collectBubbles(rules);
+    }
+    if (bubbleClasses.size === known) return;
+    bubbleStyle.textContent = `html[data-fbchat-chats] [role="main"] :is(${[...bubbleClasses].join(', ')}) {
+  background-image: linear-gradient(90deg, #f0d050, #f0b27a) !important;
+}`;
+    if (!bubbleStyle.isConnected) document.documentElement.append(bubbleStyle);
+  }, 1000);
   // /t/<id> and /e2ee/t/<id> are the same chat.
   const chatOf = (path) => path?.match(/^\/messages\/(?:e2ee\/)?t\/([^/]+)/)?.[1] ?? null;
   let lastPath = null;
