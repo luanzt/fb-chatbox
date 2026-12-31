@@ -48,7 +48,7 @@ Requires macOS 15+ and Xcode 26+ (Swift 6.2).
 - Native notifications for new messages (Messenger's own, enabled for an
   unfocused window); clicking one opens the chat. Delivered ones clear when you
   come back to the window.
-- Unread count on the Dock icon and in the title: Facebook's own count, the
+- Unread count on the Dock icon: Facebook's own count, the
   "(N)" a browser tab shows.
 - Closing the window hides it; the app keeps receiving. ⌘Q quits.
 - Downloads (photo viewer, files sent in chats) go to ~/Downloads.

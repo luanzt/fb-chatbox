@@ -61,6 +61,9 @@ final class MessengerWindowController: NSWindowController, NSWindowDelegate {
             defer: false
         )
         window.title = "ChatBox"
+        // The title (with the unread count) stays for the Window menu and
+        // Mission Control; the title bar itself shows only the traffic lights.
+        window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
         window.backgroundColor = Theme.base
         window.minSize = NSSize(width: 520, height: 420)
