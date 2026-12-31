@@ -1,0 +1,169 @@
+/* FBChat: omp's graphite-amber theme (~/.omp/agent/themes/graphite-amber.json)
+   painted through Messenger's own CSS variables. Only the chats are themed
+   (html[data-fbchat-chats], set by page.js); the login pages stay Facebook's.
+   Variable names: Chatpane (MIT), skills/chatpane-theme/hooks.md.
+
+   Colors on :root, on Facebook's dark islands and on each chat's color host
+   (the element that declares a chat's --chat-* colors again, inline). Never
+   on .__fb-light-mode: those are the light toasts Facebook draws on a dark page. */
+html[data-fbchat-chats],
+html[data-fbchat-chats] .__fb-dark-mode,
+html[data-fbchat-chats] [style*="--chat-outgoing-message-bubble-background-color"] {
+  /* wash: statusLineBg */
+  --web-wash: #18191c !important;
+
+  /* page: graphiteBase */
+  --surface-background: #1c1e22 !important;
+  --card-background: #1c1e22 !important;
+  --messenger-card-background: #1c1e22 !important;
+  --mwp-header-background-color: #1c1e22 !important;
+  --chat-composer-background-color: #1c1e22 !important;
+  /* raised surfaces: export.cardBg */
+  --popover-background: #22242a !important;
+  --reaction-pill-background-color: #22242a !important;
+
+  /* fields: leadDark */
+  --comment-background: #2a2d32 !important;
+  --input-background: #2a2d32 !important;
+  --secondary-button-background: #2a2d32 !important;
+  --chat-composer-input-background-color: #2a2d32 !important;
+  --chat-replied-message-background-color: #2a2d32 !important;
+  --chat-edit-message-overlay-color: #2a2d32 !important;
+
+  --hover-overlay: rgba(232, 234, 237, 0.06) !important;
+  /* faintStroke */
+  --divider: #2f3339 !important;
+
+  /* text: sharpContrast, lightSmudge, smudgeGray */
+  --primary-text: #e8eaed !important;
+  --mwp-header-text-color: #e8eaed !important;
+  --secondary-text: #9098a8 !important;
+  --mwp-subheader-text-color: #9098a8 !important;
+  --chat-admin-text-color: #9098a8 !important;
+  --placeholder-text: #6b7080 !important;
+  --primary-icon: #c0c4ca !important;
+  --secondary-icon: #9098a8 !important;
+  --placeholder-icon: #6b7080 !important;
+
+  /* brand: amber (omp's thinking/model accent) */
+  --accent: #f0b27a !important;
+  --primary-button-background: #f0b27a !important;
+  --mwp-primary-theme-color: #f0b27a !important;
+  --blue-link: #f0b27a !important;
+  --chat-composer-button-color: #f0b27a !important;
+  --chat-composer-caret-color: #f0b27a !important;
+  --mwp-header-button-color: #f0b27a !important;
+  --primary-deemphasized-button-background: rgba(240, 178, 122, 0.14) !important;
+  --primary-deemphasized-button-text: #f0b27a !important;
+  --reaction-pill-multireact-selected-color: rgba(240, 178, 122, 0.14) !important;
+  --focus-ring-blue: #f0b27a !important;
+  --text-highlight: rgba(240, 178, 122, 0.3) !important;
+  --notification-badge: #d88989 !important;
+
+  /* your messages: amber with graphite text; theirs: leadDark */
+  --chat-outgoing-message-bubble-background-color: #f0b27a !important;
+  --chat-outgoing-message-background-gradient: initial !important;
+  --chat-message-text-color: #1c1e22 !important;
+  --chat-incoming-message-bubble-background-color: #2a2d32 !important;
+  --chat-incoming-message-text-color: #e8eaed !important;
+
+  /* pencilStroke */
+  --chat-scrollbar-thumb-color: #404550 !important;
+}
+
+/* Facebook's top bar is a zero-height role="banner" around fixed navigation;
+   the page leaves room for it through --header-height, which themed subtrees
+   declare again, hence every element. The panes lose Facebook's inset cards
+   and sit edge to edge with a divider, as in the old desktop app. */
+html[data-fbchat-chats] div[role="banner"] {
+  display: none !important;
+}
+html[data-fbchat-chats],
+html[data-fbchat-chats] * {
+  --header-height: 0px !important;
+  --messenger-card-spacing: 0px !important;
+  --messenger-card-corner-radius: 0px !important;
+  --messenger-card-box-shadow: none !important;
+}
+html[data-fbchat-chats] body {
+  background: #1c1e22 !important;
+}
+html[data-fbchat-chats] [role="main"] {
+  box-shadow: -1px 0 0 #2f3339;
+}
+html[data-fbchat-chats] [role="main"] [data-mw-file-dropzone] {
+  background-color: #1c1e22 !important;
+}
+
+/* The photo/video viewer lays out its top bar (close, download, forward) in
+   a band --header-height tall, made for Facebook's 56px bar. */
+html[data-fbchat-chats] [role="dialog"],
+html[data-fbchat-chats] [role="dialog"] * {
+  --header-height: 56px !important;
+}
+/* Its close button lives in Facebook's (hidden) top bar; the viewer keeps a
+   transparent copy of it, shown here without Facebook's logo. */
+html[data-fbchat-chats] [role="dialog"] > div:has(> a[href="/"]) {
+  opacity: 1 !important;
+  z-index: 2147483000 !important;
+}
+html[data-fbchat-chats] [role="dialog"] > div:has(> a[href="/"]) > a[href="/"] {
+  display: none !important;
+}
+
+/* WebKit takes seconds per layout for a 100%-height image inside an
+   aspect-ratio flex box (photos in shared-post previews), freezing the chat.
+   Auto height looks the same and takes milliseconds (fMess). */
+html[data-fbchat-chats] img[height="100%"][width="100%"] {
+  height: auto !important;
+}
+
+/* Escape in an empty message box focuses a row of Messenger's grid, drawing
+   a full-width focus ring across the chat. */
+html[data-fbchat-chats] [role="main"] :is([data-scope="messages_table"], [role="row"], [role="gridcell"]):focus,
+html[data-fbchat-chats] [role="main"] :is([data-scope="messages_table"], [role="row"], [role="gridcell"]):focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* The open chat in the list: a light amber wash instead of Facebook's blue. */
+html[data-fbchat-chats] [role="navigation"] [role="row"] a[aria-current="page"],
+html[data-fbchat-chats] [role="navigation"] [role="row"] a[aria-current="page"]:hover {
+  background: rgba(240, 178, 122, 0.2) !important;
+}
+
+/* Scroll bars like VS Code's: a square thumb, no track, shown only while the
+   pointer is over the pane that scrolls (the scroller is an ancestor of what
+   is hovered). The standard scrollbar-width/-color, which Facebook sets and
+   which win over ::-webkit-scrollbar in WebKit, are reset first. */
+html[data-fbchat-chats],
+html[data-fbchat-chats] * {
+  scrollbar-width: auto !important;
+  scrollbar-color: auto !important;
+}
+html[data-fbchat-chats] ::-webkit-scrollbar {
+  width: 10px !important;
+  height: 10px !important;
+  background: transparent !important;
+}
+html[data-fbchat-chats] ::-webkit-scrollbar-track,
+html[data-fbchat-chats] ::-webkit-scrollbar-corner {
+  background: transparent !important;
+}
+html[data-fbchat-chats] ::-webkit-scrollbar-thumb {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+html[data-fbchat-chats] :hover::-webkit-scrollbar-thumb {
+  background: rgba(121, 121, 121, 0.4) !important;
+}
+html[data-fbchat-chats] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 100, 100, 0.7) !important;
+}
+html[data-fbchat-chats] ::-webkit-scrollbar-thumb:active {
+  background: rgba(191, 191, 191, 0.4) !important;
+}
+html[data-fbchat-chats] ::selection {
+  background: rgba(240, 178, 122, 0.3);
+}
