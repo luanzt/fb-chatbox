@@ -287,6 +287,24 @@
     if (!root.classList.contains('__fb-dark-mode')) root.classList.add('__fb-dark-mode');
     if (root.classList.contains('__fb-light-mode')) root.classList.remove('__fb-light-mode');
   };
+  // A chat theme's wallpaper is an inline background-image on an element
+  // between the message log and the chat's drop zone (Chatpane, MIT). They
+  // are marked for theme.css, which takes the image off; a CSS :has(log)
+  // selector would make WebKit recheck it as messages scroll in.
+  const WALLPAPER = 'data-fbchat-wallpaper';
+  let wallpapers = [];
+  setInterval(() => {
+    if (document.hidden) return;
+    const log = onChatsPage() ? document.querySelector('[role="main"] [role="log"]') : null;
+    const zone = log?.parentElement?.closest('[data-mw-file-dropzone]');
+    const next = [];
+    for (let el = zone && log.parentElement; el && el !== zone; el = el.parentElement) {
+      if (el.style.backgroundImage) next.push(el);
+    }
+    for (const el of wallpapers) if (!next.includes(el)) el.removeAttribute(WALLPAPER);
+    for (const el of next) if (!el.hasAttribute(WALLPAPER)) el.setAttribute(WALLPAPER, '');
+    wallpapers = next;
+  }, 400);
   // /t/<id> and /e2ee/t/<id> are the same chat.
   const chatOf = (path) => path?.match(/^\/messages\/(?:e2ee\/)?t\/([^/]+)/)?.[1] ?? null;
   let lastPath = null;

@@ -95,6 +95,14 @@ html[data-fbchat-chats] [role="main"] [data-mw-file-dropzone] {
   background-color: #1c1e22 !important;
 }
 
+/* Chat themes stay Facebook-side: no wallpaper (marked by page.js), and no
+   theme gradient on the chat's color host, which showed as a purple-blue
+   strip beside the messages (Chatpane, MIT). */
+html[data-fbchat-chats] [role="main"] [data-fbchat-wallpaper],
+html[data-fbchat-chats] [role="main"] [style*="--chat-outgoing-message-background-gradient"]:is([style*="background-image: linear-gradient"], [style*="background-image:linear-gradient"]) {
+  background-image: none !important;
+}
+
 /* The photo/video viewer lays out its top bar (close, download, forward) in
    a band --header-height tall, made for Facebook's 56px bar. */
 html[data-fbchat-chats] [role="dialog"],
