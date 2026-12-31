@@ -3,14 +3,14 @@
     <channel>
         <title>ChatBox</title>
         <item>
-            <title>0.1.1</title>
-            <pubDate>Thu, 31 Dec 2026 13:09:04 +0700</pubDate>
-            <link>https://github.com/luanzt/fb-chatbox/releases/tag/v0.1.1</link>
-            <sparkle:version>0.1.1</sparkle:version>
-            <sparkle:shortVersionString>0.1.1</sparkle:shortVersionString>
+            <title>0.1.2</title>
+            <pubDate>Fri, 01 Jan 2027 06:18:03 +0700</pubDate>
+            <link>https://github.com/luanzt/fb-chatbox/releases/tag/v0.1.2</link>
+            <sparkle:version>0.1.2</sparkle:version>
+            <sparkle:shortVersionString>0.1.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://github.com/luanzt/fb-chatbox/releases/download/v0.1.1/ChatBox-0.1.1.dmg" length="1490994" type="application/octet-stream" sparkle:edSignature="DMoTyv9DYugJDzJNOUGBMnpHPU+XN5LCXwmOYKoFwe/YBAwwg65RyNSmVzzeRuf7irWmgyGW5cnSD0nf9SAxBg=="/>
+            <enclosure url="https://github.com/luanzt/fb-chatbox/releases/download/v0.1.2/ChatBox-0.1.2.dmg" length="1491700" type="application/octet-stream" sparkle:edSignature="+pLj7b2DreAb0CoE/fn04ZFVTj9ZOPro7Rf1WGqxIY/lgSMbtrASo0gJ1LxbsYxyACnD+w+HWOaZauuKUnsdBA=="/>
         </item>
     </channel>
 </rss>
